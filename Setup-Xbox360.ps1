@@ -1,7 +1,8 @@
 # Builds the complete Xbox 360 Blades setup in this folder from the two system
 # files (see README.md): the 2.0.1888.0 dashboard and the 2.0.2858.0 system update.
 #
-#   1. Put "2.0.1888.0 FS.rar" and "2.0.2858.0.rar" in setup\downloads (or pass -Downloads).
+#   1. Put "2.0.1888.0FS.zip" and "2.0.2858.0.zip" in setup\downloads (or pass -Downloads).
+#      The older .rar downloads of the same files work too.
 #   2. Run Setup-Xbox360.cmd (or: powershell -ExecutionPolicy Bypass -File Setup-Xbox360.ps1).
 #   3. Start-Xbox360.cmd
 #
@@ -37,22 +38,33 @@ if (Get-Process xenia_canary -ErrorAction SilentlyContinue) { Fail "Close Xenia 
 
 # ---------------------------------------------------------------------------------------------
 Step "System files"
-$inputs = @{
+# Digiex repacked its .rar downloads as .zip in October 2026 (same files inside): either works.
+# Returns the first of the accepted archives (name -> SHA-256) that is there and intact.
+function Find-Archive($accepted) {
+    $wrong = @()
+    foreach ($name in $accepted.Keys) {
+        $p = Join-Path $Downloads $name
+        if (-not (Test-Path -LiteralPath $p)) { continue }
+        if ((Hash $p) -eq $accepted[$name]) { Write-Host "   $name ok"; return $p }
+        $wrong += $name
+    }
+    if ($wrong) { Fail "$($wrong -join ', ') is not the expected file (checksum differs)." }
+    Fail "Missing $(@($accepted.Keys) -join ' or ') - download it (README.md) into $Downloads."
+}
+$archive1888 = Find-Archive ([ordered]@{
+    "2.0.1888.0FS.zip"  = "F52A685B7FB6ADD6052FE64A02703C6A9732C2A42873B6F5B0568F73D60315F1"
     "2.0.1888.0 FS.rar" = "2E50A8D4285040D34C89F1BD4B12A6D5F5BFCBBF25565B6373EDBCBC3E5AB240"
-    "2.0.2858.0.rar"    = "D0CA0C57A49C2DD63F787F9FB51D73B76803A721D2FD85465D96E550ECECE9FD"
-}
-foreach ($name in $inputs.Keys) {
-    $p = Join-Path $Downloads $name
-    if (-not (Test-Path -LiteralPath $p)) { Fail "Missing $p - download it (README.md) into $Downloads." }
-    if ((Hash $p) -ne $inputs[$name]) { Fail "$name is not the expected file (checksum differs)." }
-    Write-Host "   $name ok"
-}
-# Windows' own tar (libarchive) reads RAR
+})
+$archive2858 = Find-Archive ([ordered]@{
+    "2.0.2858.0.zip" = "ABB83FC92F3312D2ACFC975644E30FAE893473D771378F206EA0D1BB40EB3A4D"
+    "2.0.2858.0.rar" = "D0CA0C57A49C2DD63F787F9FB51D73B76803A721D2FD85465D96E550ECECE9FD"
+})
+# Windows' own tar (libarchive) reads ZIP and RAR
 $tar = Join-Path $env:SystemRoot "System32\tar.exe"
 $x1888 = Join-Path $work "1888"; $x2858 = Join-Path $work "2858"
 foreach ($d in $x1888, $x2858) { if (Test-Path $d) { Remove-Item -Recurse -Force $d }; New-Item -ItemType Directory $d | Out-Null }
-& $tar -xf (Join-Path $Downloads "2.0.1888.0 FS.rar") -C $x1888; if ($LASTEXITCODE) { Fail "could not extract 2.0.1888.0 FS.rar" }
-& $tar -xf (Join-Path $Downloads "2.0.2858.0.rar") -C $x2858; if ($LASTEXITCODE) { Fail "could not extract 2.0.2858.0.rar" }
+& $tar -xf $archive1888 -C $x1888; if ($LASTEXITCODE) { Fail "could not extract $archive1888" }
+& $tar -xf $archive2858 -C $x2858; if ($LASTEXITCODE) { Fail "could not extract $archive2858" }
 
 # the dashboard's files (2.0.1888.0)
 $fs = Join-Path $root "1888.FS"

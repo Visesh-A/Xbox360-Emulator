@@ -21,17 +21,20 @@ below. Games and personal saves are yours to add.
 
 1. **Windows 10/11 (x64)** with a Vulkan- or Direct3D 12-capable GPU.
 2. **The two system files**, downloaded into `setup\downloads`:
-   - `2.0.1888.0 FS.rar`, the dashboard 2.0.1888.0:
+   - `2.0.1888.0FS.zip`, the dashboard 2.0.1888.0:
      <https://digiex.net/threads/xbox-360-dashboard-update-2-0-1888-0-download.6730/>
-   - `2.0.2858.0.rar`, the system update 2.0.2858.0:
+   - `2.0.2858.0.zip`, the system update 2.0.2858.0:
      <https://digiex.net/threads/xbox-360-dashboard-update-2-0-2858-0-download.6758/>
 
-   Setup checks them against these SHA-256 checksums:
+   Digiex used to offer the same files as `.rar`; if you already have those, they work too.
+   Keep the original file names. Setup checks them against these SHA-256 checksums:
 
    | File | SHA-256 |
    |---|---|
-   | `2.0.1888.0 FS.rar` | `2E50A8D4285040D34C89F1BD4B12A6D5F5BFCBBF25565B6373EDBCBC3E5AB240` |
-   | `2.0.2858.0.rar` | `D0CA0C57A49C2DD63F787F9FB51D73B76803A721D2FD85465D96E550ECECE9FD` |
+   | `2.0.1888.0FS.zip` | `F52A685B7FB6ADD6052FE64A02703C6A9732C2A42873B6F5B0568F73D60315F1` |
+   | `2.0.2858.0.zip` | `ABB83FC92F3312D2ACFC975644E30FAE893473D771378F206EA0D1BB40EB3A4D` |
+   | `2.0.1888.0 FS.rar` (older download) | `2E50A8D4285040D34C89F1BD4B12A6D5F5BFCBBF25565B6373EDBCBC3E5AB240` |
+   | `2.0.2858.0.rar` (older download) | `D0CA0C57A49C2DD63F787F9FB51D73B76803A721D2FD85465D96E550ECECE9FD` |
 
 3. **Internet access during setup.** Setup downloads and installs the rest itself:
 
@@ -48,7 +51,7 @@ below. Games and personal saves are yours to add.
 
 1. Clone or download this repository into a folder **without spaces** in its path
    (e.g. `D:\Xbox360`).
-2. Put the two `.rar` files in `setup\downloads`.
+2. Put the two downloaded files in `setup\downloads`.
 3. Run **`Setup-Xbox360.cmd`**. Most of the time goes into rendering every Guide screen
    (about 1,400 images) from the console's art: about 10 minutes on a 24-thread CPU,
    longer on fewer cores. At the end it compares every built file with the reference
